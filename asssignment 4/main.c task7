@@ -1,0 +1,65 @@
+#include <stdio.h>
+
+#define BUFFER_SIZE 5
+
+int buffer[BUFFER_SIZE];
+int head = 0;
+int count = 0;
+
+void insertSample(int value)
+{
+    buffer[head] = value;
+    head = (head + 1) % BUFFER_SIZE;
+
+    if (count < BUFFER_SIZE)
+        count++;
+}
+
+void printSamples()
+{
+    int i, start;
+
+    if (count == 0)
+    {
+        printf("Buffer is empty.\n");
+        return;
+    }
+
+    start = (count < BUFFER_SIZE) ? 0 : head;
+
+    printf("Samples (oldest to newest): ");
+    for (i = 0; i < count; i++)
+        printf("%d ", buffer[(start + i) % BUFFER_SIZE]);
+    printf("\n");
+}
+
+int main()
+{
+    int choice, value;
+
+    do
+    {
+        printf("\n1. Insert sample\n2. Print samples\n3. Exit\n");
+        printf("Choose an option: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                printf("Enter sensor value: ");
+                scanf("%d", &value);
+                insertSample(value);
+                break;
+            case 2:
+                printSamples();
+                break;
+            case 3:
+                printf("Exiting.\n");
+                break;
+            default:
+                printf("Invalid option!\n");
+        }
+    } while (choice != 3);
+
+    return 0;
+}
